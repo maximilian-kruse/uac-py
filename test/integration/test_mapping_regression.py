@@ -1,4 +1,4 @@
-"""Regression test for cross-patient fiber transfer, as run in `notebooks/la_mapping.ipynb`.
+"""Regression test for cross-patient fiber transfer, as run in `examples/la_mapping.ipynb`.
 
 Each source patient's fibers are moved onto `patient_01`'s mesh through the committed UAC
 submesh data of both. The invariants (unit length, tangent to the target cell) are checked for all

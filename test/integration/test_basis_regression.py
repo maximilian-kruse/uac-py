@@ -5,7 +5,7 @@ Unlike `test_basis.py`'s pure-math unit tests of its two private helpers, this e
 function -- feature-tag boundary detection, `meshlib` hole-filling, and the whole-mesh MVC solve --
 which needs a real tagged mesh and can't be reached any cheaper. `data/patient_01/basis_vecs.npy`
 is a committed snapshot of this function's own prior output on this same mesh (originally produced
-by `notebooks/la_basis.ipynb`): a mismatch here means either a real change to
+by `examples/la_basis.ipynb`): a mismatch here means either a real change to
 `construct_cellwise_basis` (investigate) or a deliberate change to the input mesh (regenerate the
 snapshot -- never loosen the tolerance to make it pass).
 """
