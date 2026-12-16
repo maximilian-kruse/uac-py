@@ -14,19 +14,22 @@ build-backend = "hatchling.build"
 [project]
 name = "uac-py"
 dynamic = ["version"]
-description = "Universal Coordinates for the Left Atrium"
+description = "A Framework for Universal Atrial Coordinates"
 authors = [{ name = "Maximilian Kruse", email = "maxkruse1604@gmail.com" }]
 maintainers = [{ name = "Maximilian Kruse", email = "maxkruse1604@gmail.com" }]
 requires-python = ">=3.14"
 readme = "README.md"
 license = { text = "MIT" }
+keywords = ["universal atrial coordinates", "left atrium", "mesh parameterization", "cardiac modeling"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: MIT License",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.14",
 ]
+urls = { repository = "https://github.com/maximilian-kruse/uac-py" }
 dependencies = []
 
 
@@ -74,8 +77,12 @@ meshlib = ">=3.1.1.92"
 # --- Features -------------------------------------------------------------------------------------
 
 [tool.pixi.feature.dev.dependencies]
-pre-commit = ">=4.3.0"
-ruff = ">=0.14.2"
+pre-commit = ">=4.7"
+ruff = ">=0.17.7"
+
+[tool.pixi.feature.dev.tasks]
+format = "ruff format src test examples"
+lint = "ruff check src test examples"
 
 [tool.pixi.feature.examples.dependencies]
 jupyter = ">=1.1.1"
@@ -90,10 +97,13 @@ trame-server = "<3.7"
 pytest = ">=9.1.1"
 pytest-cov = ">=7.1.0"
 
+[tool.pixi.feature.test.tasks]
+test = "pytest"
+
 # --- Environments ---------------------------------------------------------------------------------
 
 [tool.pixi.environments]
-default = { solve-group = "default" }
+default = { features = ["test", "dev"], solve-group = "default" }
 dev = { features = ["dev"], solve-group = "default" }
 examples = { features = ["examples"], solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
@@ -137,6 +147,7 @@ testpaths = ["test"]
 addopts = [
   "-v",
   "--strict-markers",
+  "--strict-config",
   "--import-mode=importlib",
   "--cov=uacpy",
   "--cov-config=.coveragerc",

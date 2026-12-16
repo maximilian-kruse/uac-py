@@ -1,1 +1,1 @@
-"""uacpy: Universal Atrial Coordinates for the left atrium."""
+"""uacpy: a framework for universal atrial coordinates."""

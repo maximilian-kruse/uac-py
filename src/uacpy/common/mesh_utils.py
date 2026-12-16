@@ -1,5 +1,4 @@
-"""Mesh conversion helpers.
-"""
+"""Mesh conversion helpers."""
 
 import pyvista as pv
 

@@ -3,10 +3,12 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 # uac-py
-Universal Atrial Coordinates for the left atrium: parameterizes an LA surface mesh into
-anatomically-segmented (α, β) charts (PVs, roof, mitral valve, appendage) so scalar/vector fields
-(e.g. fiber orientation) transfer between patients through a shared coordinate system. Python
-≥3.14, NumPy/pyvista/igraph/numba. Alpha stage, single author.
+Framework for universal atrial coordinates: a generic, config-driven pipeline parameterizes an
+atrial surface mesh into anatomically-segmented (α, β) charts, each segment mapped bijectively onto
+a convex chart, so scalar/vector fields (e.g. fiber orientation) transfer between patients through
+a shared coordinate system. The anatomy is a config (`anatomies/`); one is included, the left
+atrium (4 PVs, roof, mitral valve, appendage). Python ≥3.14, NumPy/pyvista/igraph/numba. Alpha
+stage, single author.
 
 **Procedure (non-trivial tasks):** inspect code/conventions → short plan → smallest appropriate
 change → run checks → review diff.
@@ -16,12 +18,14 @@ change → run checks → review diff.
   `--pypi` only if not on conda-forge — `libigl`/`meshlib` are pypi-only, rest is conda-forge).
   Never hand-edit `pixi.lock`; commit it with `pyproject.toml` (holds all pixi config, no
   `pixi.toml`).
-- Envs: `default` (numpy/pyvista/igraph/numba/libigl/meshlib/shapely), `dev` (+ruff,
-  pre-commit), `examples` (+jupyter, plotting, trame), `test` (+pytest, pytest-cov). `meshlib` is a
-  base dependency (not `examples`-only) since `test` needs it too, to import `basis.py` (whose
-  hole-filling helper uses it) for `test/test_basis.py`'s unit tests. Tools need `-e`:
-  - `pixi run -e dev ruff check src test notebooks` / `ruff format src test notebooks`
-  - `pixi run -e test pytest`
+- Envs: `default` (base + the `test` and `dev` features: pytest, pytest-cov, ruff, pre-commit),
+  `dev`, `test`, `examples` (+jupyter, plotting, trame). `meshlib` is a base dependency (not
+  `examples`-only) since `test` needs it too, to import `basis.py` (whose hole-filling helper uses
+  it) for `test/test_basis.py`'s unit tests. Tasks run in the default environment:
+  - `pixi run test` (all tests), `pixi run test-unit`, `pixi run test-integration`
+  - `pixi run lint` / `pixi run format` (ruff on `src test examples`)
+  - `pixi run pre-commit run --all-files` (hooks in `.pre-commit-config.yaml`; `data/` and
+    `pixi.lock` are excluded from the whitespace hooks, and files up to 2 MB may be committed)
   - `pixi run -e examples jupyter lab`
 - `python` pinned `>=3.14`, `pyvista` pinned `>=0.49`: `pyvista==0.46.4` breaks on 3.14's `typing`
   internals, so the two move together — don't drop either pin without re-testing the notebooks
@@ -98,7 +102,7 @@ change → run checks → review diff.
   that LA-specific section of `names.py` (a new anatomy adds its own section there); a new
   anatomy is otherwise a new subpackage here, built the same way — never an anatomy-specific
   *branch of logic* in `construction/`, `mapper.py`, or `common/`.
-- `notebooks/`: notebooks only — thin orchestration that reads a mesh, builds
+- `examples/`: example notebooks only — thin orchestration that reads a mesh, builds
   `UACConstructorSettings` from an `anatomies.<name>` config, and runs the pipeline. No anatomy
   data belongs here. Notebooks run in order: `la_construction` → `la_basis` → `la_mapping`.
 - `data/`: two geometries, `patient_01` and `patient_02`: the coarsened, tagged surface meshes
@@ -140,7 +144,7 @@ change → run checks → review diff.
   the session-scoped real-patient fixtures (`patient_01_mesh`, `patient_01_uac_data`,
   `load_patient_mesh`) so the pipeline runs once. Test modules can't import from `conftest`
   (importlib mode) -- share via fixtures.
-- `pixi run test-unit` / `pixi run test-integration` / `pixi run -e test pytest` (config in
+- `pixi run test-unit` / `pixi run test-integration` / `pixi run test` (config in
   `pyproject.toml`, coverage in `.coveragerc`). Pipeline-level tests import
   `uacpy.anatomies.left_atrium_4_pvs` directly -- the only real anatomy, so there's no synthetic
   fixture to exercise instead.
