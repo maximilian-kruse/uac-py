@@ -29,7 +29,7 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.14",
 ]
-urls = { repository = "https://github.com/maximilian-kruse/uac-py" }
+urls = { repository = "https://github.com/maximilian-kruse/uac-py", documentation = "https://maximilian-kruse.github.io/uac-py/" }
 dependencies = []
 
 
@@ -84,6 +84,18 @@ ruff = ">=0.17.7"
 format = "ruff format src test examples"
 lint = "ruff check src test examples"
 
+[tool.pixi.feature.docs.dependencies]
+sphinx = ">=8"
+pydata-sphinx-theme = ">=0.16"
+myst-nb = ">=1.2"
+sphinx-copybutton = ">=0.5"
+sphinx-design = ">=0.6"
+sphinx-autobuild = ">=2024.10"
+
+[tool.pixi.feature.docs.tasks]
+docs = "sphinx-build -W --keep-going -b html docs docs/_build/html"
+docs-serve = "sphinx-autobuild docs docs/_build/html --watch examples --ignore docs/tutorials"
+
 [tool.pixi.feature.examples.dependencies]
 jupyter = ">=1.1.1"
 matplotlib = ">=3.10.7"
@@ -106,6 +118,7 @@ test = "pytest"
 default = { features = ["test", "dev"], solve-group = "default" }
 dev = { features = ["dev"], solve-group = "default" }
 examples = { features = ["examples"], solve-group = "default" }
+docs = { features = ["docs", "dev"], solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
 
 # --- Tasks ----------------------------------------------------------------------------------------

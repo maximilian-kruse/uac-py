@@ -208,3 +208,7 @@ __marimo__/
 
 # hatch-vcs generated version file
 src/uacpy/_version.py
+
+# Sphinx documentation: generated API pages and the copied notebooks
+docs/api/generated/
+docs/tutorials/

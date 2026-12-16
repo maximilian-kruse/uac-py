@@ -125,7 +125,7 @@ class Segment:
     """Submesh region bounded by portions of paths that constitute boundary.
 
     Attributes:
-        boundary_paths: Key sequences of the `UACMapping`s forming the region's boundary.
+        boundary_paths: Key sequences of the `UACMapping` entries forming the region's boundary.
         portions: `(start, end)` relative-length range of each entry of `boundary_paths` that
             belongs to this region.
         outside_path: Key sequence of a raw path lying outside the region, used to tell the

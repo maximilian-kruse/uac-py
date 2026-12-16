@@ -27,6 +27,7 @@ change → run checks → review diff.
   - `pixi run pre-commit run --all-files` (hooks in `.pre-commit-config.yaml`; `data/` and
     `pixi.lock` are excluded from the whitespace hooks, and files up to 2 MB may be committed)
   - `pixi run -e examples jupyter lab`
+  - `pixi run -e docs docs` (Sphinx build, warnings are errors, nitpicky) / `pixi run -e docs docs-serve`
 - `python` pinned `>=3.14`, `pyvista` pinned `>=0.49`: `pyvista==0.46.4` breaks on 3.14's `typing`
   internals, so the two move together — don't drop either pin without re-testing the notebooks
   and `test/`. `pyvista`'s VTK internals changed how chained-extraction filters (`extract_feature_
@@ -109,6 +110,19 @@ change → run checks → review diff.
   (`mesh_with_fibers_tags.vtu`) with *artificial* fiber fields (draws from the Bilaplacian SPDE prior
   of `bayes-cep`, kappa 0.1, tau 5, seeds 0 and 1, per-cell axial mean of the vertex angles against
   `basis_vecs.npy`), and the outputs of the notebooks. There is no real patient data and no raw mesh.
+
+## Documentation (`docs/`)
+- Sphinx with `pydata-sphinx-theme` and `myst-nb`, as in Eikonax: `index.md` (landing page),
+  `concepts.md`, `api/index.rst` (autosummary of the modules with `_templates/autosummary/
+  module.rst`), the notebooks of `examples/` as tutorials (copied to `docs/tutorials/` by
+  `conf.py` at build time; rendered without execution, since the plots are interactive; they are
+  executed by `test/integration/test_examples.py`). `docs/api/generated/`, `docs/tutorials/` and
+  `docs/_build/` are not tracked.
+- Docstrings are Google style (napoleon) and must be valid reStructuredText: an inline code span
+  directly followed by a letter (`` `Foo`s ``) and unindented diagrams break the build; use
+  literal blocks (`::`). New modules go into `docs/api/index.rst`.
+- CI: `.github/workflows/ci.yaml` (pre-commit, tests, docs build) and `docs.yaml` (deploy to GitHub
+  Pages on tags `v*`).
 
 ## Design
 - Priorities: numerical correctness (no fold-overs, consistent conventions) > reproducibility >

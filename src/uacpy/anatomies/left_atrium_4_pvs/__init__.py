@@ -11,7 +11,7 @@ The LA surface is cut open along the mitral valve (MV) annulus and flattened int
 (alpha, beta) chart with alpha in [0, 3] and beta in [0, 2.5] (the ranges are specific to this
 anatomy). The chart is a cross-shaped domain plus a separate square patch for the left atrial
 appendage (LAA). The four pulmonary veins (PVs) sit in a 2x2 grid in the middle. Lines (paths)
-between PVs, LAA and MV cut the rest of the atrium into segments:
+between PVs, LAA and MV cut the rest of the atrium into segments::
 
     2.5                  .#########################.*****************
                          .                         **               *
@@ -54,7 +54,7 @@ is one path on the mesh, but is drawn once going down to the anterior side of th
 going right to its lateral side (`MitralVariant`); the empty corner between the two copies is the
 cut. The same holds at the three other corners, which is why the cross has empty corners.
 
-How the five dicts fit together (an entry refers to earlier ones by key sequence):
+How the five dicts fit together (an entry refers to earlier ones by key sequence)::
 
     paths.py              path_configs              which lines exist on the mesh (tag boundaries,
                                                     shortest paths)

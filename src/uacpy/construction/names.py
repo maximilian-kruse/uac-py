@@ -37,7 +37,7 @@ class AnatomicalDirection(StrEnum):
 
 # --------------------------------------------------------------------------------------------------
 class Axis(StrEnum):
-    """An ostium's two orthogonal marker axes, each a pair of opposite `AnatomicalDirection`s."""
+    """An ostium's two orthogonal marker axes, each a pair of opposite anatomical directions."""
 
     ANTERIOR_POSTERIOR = "anterior_posterior"
     SEPTAL_LATERAL = "septal_lateral"
@@ -104,7 +104,7 @@ class MitralVariant(StrEnum):
 
 # --------------------------------------------------------------------------------------------------
 class SegmentId(StrEnum):
-    """Identifiers for the non-PV `Segment`s that don't already have a name from elsewhere.
+    """Identifiers for the non-PV `Segment` entries that don't already have a name from elsewhere.
 
     The other three (`AtrialStructure.ROOF`, `AnatomicalDirection.ANTERIOR`,
     `AnatomicalDirection.SEPTAL`) double as their own `Segment`'s key already -- this covers
