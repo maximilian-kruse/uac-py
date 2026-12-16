@@ -110,8 +110,7 @@ def _find_exterior_boundary(
     """Find which of `mesh`'s boundary loops (MV plus one per PV) is the exterior (MV) one.
 
     Asserts there is exactly one: more than one loop touching `exterior_boundary_tag`'s vertices
-    would mean the tag itself is malformed (split across disconnected regions), which
-    `mesh_utils.fix_feature_tag_defects` should already have ruled out upstream.
+    would mean the tag itself is malformed (split across disconnected regions).
     """
     simplices = np.array(mesh.faces.reshape(-1, 4)[:, 1:4])
     exterior_boundary_tags = mesh.extract_values(exterior_boundary_tag, scalars="anatomical_tags")

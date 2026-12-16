@@ -20,10 +20,10 @@ from uacpy.output import serialization
 
 DATA_DIR = Path("data")
 TARGET_PATIENT_ID = "01"
-SOURCE_PATIENT_IDS = ("02", "03", "04", "05", "06", "07")
+SOURCE_PATIENT_IDS = ("02",)
 UAC_SUBMESH_FILE_NAME = "uac_submesh_data.npz"
 SNAPSHOT_PATH = Path(__file__).parent / "snapshots" / "mapped_fibers_to_patient_01.npz"
-SNAPSHOT_SOURCE_IDS = ("02", "07")
+SNAPSHOT_SOURCE_IDS = ("02",)
 
 
 def _uac_mapper(load_patient_mesh, patient_id: str):

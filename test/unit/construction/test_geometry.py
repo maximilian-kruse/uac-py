@@ -41,8 +41,8 @@ def _tagged_grid(n: int, tagged_squares: set[tuple[int, int]]) -> pv.PolyData:
     mesh = pv.PolyData.from_regular_faces(points, np.array(faces))
     mesh.cell_data["anatomical_tags"] = np.array(tags)
     # `get_feature_boundary` reads this array off the *whole* mesh's boundary edges, which pyvista
-    # only fills in if the mesh already carries it (the patient meshes do, from the filter chain
-    # that wrote them); a freshly built mesh has to supply it itself.
+    # only fills in if the mesh already carries it (the shipped meshes do); a freshly built mesh has
+    # to supply it itself.
     mesh.point_data["vtkOriginalPointIds"] = np.arange(mesh.n_points)
     return mesh
 
