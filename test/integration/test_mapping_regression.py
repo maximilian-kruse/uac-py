@@ -62,7 +62,6 @@ def mapped_fibers(load_patient_mesh, target):
     return _map_fibers_to_target(load_patient_mesh, target_mapper, SOURCE_PATIENT_IDS)
 
 
-@pytest.mark.slow
 @pytest.mark.parametrize("patient_id", SOURCE_PATIENT_IDS)
 def test_mapped_fibers_are_unit_tangent_vectors_of_the_target_mesh(
     target, mapped_fibers, patient_id
@@ -82,7 +81,6 @@ def test_mapped_fibers_are_unit_tangent_vectors_of_the_target_mesh(
     assert_allclose(np.einsum("ij,ij->i", fibers, normals), 0.0, atol=1e-6)
 
 
-@pytest.mark.slow
 def test_mapped_fibers_match_snapshot(mapped_fibers):
     """The mapped fields of the snapshotted sources equal the pinned values; regenerate only for
     a deliberate change."""

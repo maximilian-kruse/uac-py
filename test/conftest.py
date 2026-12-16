@@ -1,7 +1,5 @@
-"""Shared fixtures, and automatic `unit`/`integration` marking by directory.
+"""Shared fixtures.
 
-Everything under `test/unit/` is marked `unit` and everything under `test/integration/` is marked
-`integration`, so tests don't carry those markers themselves (`slow` is still applied by hand).
 The real-patient fixtures are session-scoped: the full pipeline runs once however many
 integration tests consume it.
 """
@@ -18,15 +16,6 @@ from uacpy.construction import constructor
 DATA_DIR = Path("data")
 PATIENT_MESH_NAME = "mesh_with_fibers_tags.vtu"
 ANATOMICAL_TAGS = {"MV": 0, "LAA": 1, "LIPV": 2, "LSPV": 3, "RIPV": 4, "RSPV": 5}
-
-
-def pytest_collection_modifyitems(items):
-    for item in items:
-        parts = item.path.parts
-        if "unit" in parts:
-            item.add_marker(pytest.mark.unit)
-        elif "integration" in parts:
-            item.add_marker(pytest.mark.integration)
 
 
 def _load_patient_mesh(patient_id: str) -> pv.PolyData:

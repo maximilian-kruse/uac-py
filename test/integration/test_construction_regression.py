@@ -8,7 +8,6 @@ just loosen the assertions to make it pass).
 """
 
 import numpy as np
-import pytest
 
 from uacpy.construction import check
 
@@ -47,19 +46,16 @@ MESH_POINT_COUNT = 15820
 MESH_CELL_COUNT = 31375
 
 
-@pytest.mark.slow
 def test_uac_mesh_is_valid(patient_01_uac_data):
     """No UAC submesh has a folded-over cell."""
     assert check.check_uac_mesh_validity(patient_01_uac_data.uac_submesh_data)
 
 
-@pytest.mark.slow
 def test_uac_tiling(patient_01_uac_data):
     """No two segments overlap in UAC space."""
     assert check.check_uac_tiling(patient_01_uac_data.submesh_boundary_data)
 
 
-@pytest.mark.slow
 def test_uac_mesh_matches_snapshot(patient_01_mesh, patient_01_uac_data):
     """Per-segment vertex/cell counts and (alpha, beta) ranges equal the pinned snapshot."""
     assert patient_01_mesh.n_points == MESH_POINT_COUNT, "input mesh changed -- regenerate snapshot"

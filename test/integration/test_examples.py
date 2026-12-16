@@ -25,8 +25,6 @@ from uacpy.common import mesh_utils
 from uacpy.construction import check
 from uacpy.output import serialization
 
-pytestmark = pytest.mark.slow
-
 REPOSITORY_DIR = Path(__file__).parents[2]
 EXAMPLES_DIR = REPOSITORY_DIR / "examples"
 DATA_DIR = REPOSITORY_DIR / "data"

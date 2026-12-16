@@ -146,14 +146,8 @@ ban-relative-imports = "all"
 testpaths = ["test"]
 addopts = [
   "-v",
-  "--strict-markers",
   "--strict-config",
   "--import-mode=importlib",
   "--cov=uacpy",
   "--cov-config=.coveragerc",
-]
-markers = [
-  "unit: unit tests",
-  "integration: integration tests",
-  "slow: tests with long runtime",
 ]

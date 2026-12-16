@@ -29,7 +29,6 @@ def cellwise_basis(patient_01_mesh):
     )
 
 
-@pytest.mark.slow
 def test_basis_vectors_are_orthonormal_per_cell(cellwise_basis):
     """The same orthonormality invariant `test_basis.py` checks on synthetic Jacobians, now
     holding for the real per-cell bases this function derives from an actual patient mesh.
@@ -39,7 +38,6 @@ def test_basis_vectors_are_orthonormal_per_cell(cellwise_basis):
     assert_allclose(gram, np.broadcast_to(np.eye(2), gram.shape), atol=1e-9)
 
 
-@pytest.mark.slow
 def test_basis_vectors_span_the_same_tangent_plane_as_the_raw_jacobian(cellwise_basis):
     """Projecting the raw Jacobian onto the orthonormalized basis and back must reproduce it
     exactly, for every cell of a real mesh -- the same round-trip invariant `test_basis.py`
@@ -51,7 +49,6 @@ def test_basis_vectors_span_the_same_tangent_plane_as_the_raw_jacobian(cellwise_
     assert_allclose(reconstructed, cellwise_jacobians, atol=1e-9)
 
 
-@pytest.mark.slow
 def test_basis_vectors_match_snapshot(cellwise_basis):
     """The basis vectors equal the pinned snapshot; regenerate it only for a deliberate change."""
     basis_vectors, _, _ = cellwise_basis
