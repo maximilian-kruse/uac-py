@@ -112,7 +112,7 @@ def _compute_weight_contribs(
     return weight_contrib_one, weight_contrib_two
 
 
-def _assemble_weight_matrix(weight_contribs: np.ndarray) -> sps.coo_matrix:
+def _assemble_weight_matrix(weight_contribs: np.ndarray) -> sps.csr_matrix:
     """Scatter per-triangle `(weight, source, neighbor)` contributions into a row-normalized matrix.
 
     Multiple triangles contribute to the same (source, neighbor) pair (each shared edge is seen

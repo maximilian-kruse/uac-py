@@ -21,17 +21,14 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
 
 import numpy as np
+import pyvista as pv
 
 from uacpy.common import dict_utils, mvc
 from uacpy.construction import geometry, model
 from uacpy.construction.model import EndpointKind, PositionKind
 from uacpy.output import logging
-
-if TYPE_CHECKING:
-    import pyvista as pv
 
 
 # ==================================================================================================

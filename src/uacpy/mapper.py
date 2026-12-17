@@ -84,7 +84,7 @@ class UACMapper:
     # ----------------------------------------------------------------------------------------------
     def __init__(
         self,
-        original_mesh: pv.PolyData,
+        original_mesh: pv.DataSet,
         uac_submesh_data: dict_utils.KeySequenceDict[model.UACSubmesh],
         logger: logging.BaseLogger | None = None,
     ):

@@ -133,7 +133,7 @@ def _find_exterior_boundary(
     assert len(interior_loops) + 1 == len(boundary_loops), (
         "More than one exterior loop found in the mesh."
     )
-    return exterior_loop
+    return np.asarray(exterior_loop)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -171,7 +171,9 @@ def _create_mesh_with_holes_filled(
 
 # --------------------------------------------------------------------------------------------------
 def _find_exterior_edge_id(
-    meshlib_mesh: mrmeshpy.Mesh, hole_edges: list, exterior_boundary_inds: np.ndarray
+    meshlib_mesh: mrmeshpy.Mesh,
+    hole_edges: mrmeshpy.std_vector_Id_EdgeTag,
+    exterior_boundary_inds: np.ndarray,
 ) -> int:
     """Find the hole edge whose origin vertex lies on the exterior boundary."""
     for i, edge_id in enumerate(hole_edges):

@@ -72,7 +72,7 @@ def plot_uac_mesh_with_vector_field(
 
 # --------------------------------------------------------------------------------------------------
 def plot_mesh_with_vector_field(
-    mesh: pv.PolyData,
+    mesh: pv.DataSet,
     vector_field: np.ndarray,
     scaling_factor: float,
     vector_color: str = "blue",

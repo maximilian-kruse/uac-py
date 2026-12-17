@@ -22,7 +22,7 @@ def test_uac_mesh_validity_detects_a_foldover():
         beta=np.array([0.0, 0.0, 0.0]),
     )
 
-    assert not check.check_uac_mesh_validity({"seg": degenerate_submesh})
+    assert not check.check_uac_mesh_validity({("seg",): degenerate_submesh})
 
 
 def test_uac_mesh_validity_accepts_a_regular_triangle():
@@ -35,7 +35,7 @@ def test_uac_mesh_validity_accepts_a_regular_triangle():
         beta=np.array([0.0, 0.0, 1.0]),
     )
 
-    assert check.check_uac_mesh_validity({"seg": valid_submesh})
+    assert check.check_uac_mesh_validity({("seg",): valid_submesh})
 
 
 def _single_boundary_configs(num_segments: int) -> dict:
@@ -89,13 +89,13 @@ def _square_boundary(offset: float) -> model.UACPath:
 
 def test_uac_tiling_detects_an_overlap():
     """Two unit squares offset by half a unit overlap in a 0.5x0.5 region -- must be rejected."""
-    submesh_boundary_data = {"a": _square_boundary(0.0), "b": _square_boundary(0.5)}
+    submesh_boundary_data = {("a",): _square_boundary(0.0), ("b",): _square_boundary(0.5)}
 
     assert not check.check_uac_tiling(submesh_boundary_data)
 
 
 def test_uac_tiling_accepts_disjoint_segments():
     """The mirror-image case: two unit squares offset by a full unit don't overlap at all."""
-    submesh_boundary_data = {"a": _square_boundary(0.0), "b": _square_boundary(1.0)}
+    submesh_boundary_data = {("a",): _square_boundary(0.0), ("b",): _square_boundary(1.0)}
 
     assert check.check_uac_tiling(submesh_boundary_data)

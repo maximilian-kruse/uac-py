@@ -341,12 +341,12 @@ def _reorder_path_by_markers(
     relative_start_ind_location = np.where(path == marker_inds[0])[0]
     ordered_path = np.roll(path, -relative_start_ind_location)
 
-    relative_marker_inds = [np.where(ordered_path == ind)[0][0] for ind in marker_inds]
+    relative_marker_inds = [int(np.where(ordered_path == ind)[0][0]) for ind in marker_inds]
     marker_ind_order = np.argsort(relative_marker_inds)
     marker_values_order = np.argsort(marker_values)
     if not np.array_equal(marker_ind_order, marker_values_order):
         ordered_path = np.roll(np.flip(ordered_path), 1)
-        relative_marker_inds = [np.where(ordered_path == ind)[0][0] for ind in marker_inds]
+        relative_marker_inds = [int(np.where(ordered_path == ind)[0][0]) for ind in marker_inds]
     return ordered_path, relative_marker_inds
 
 

@@ -134,6 +134,11 @@ change → run checks → review diff.
   API is fine (no external users yet).
 
 ## Code style
+- Runtime type checking: `uacpy/__init__.py` calls `beartype_this_package` (with the PEP 484
+  numeric tower, so `int` satisfies `float`), so every annotation in the package is *enforced* at
+  call time. Annotations must be accurate (e.g. `pv.DataSet` where any mesh type is accepted,
+  `KeySequence` tuple keys, not bare strings); a type used in an annotation must be imported at
+  runtime, not under `TYPE_CHECKING`.
 - Ruff's enforced rule set is curated, not `select = ["ALL"]`: `E`/`W` (pycodestyle), `F`
   (Pyflakes), `I` (isort), `UP` (pyupgrade), `B` (flake8-bugbear), `SIM` (flake8-simplify), and
   `TID252` with `ban-relative-imports = "all"` (always import `uacpy.x.y`, never `from . import

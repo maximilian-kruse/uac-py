@@ -15,7 +15,7 @@ from uacpy import basis
 def test_map_path_to_circle_places_points_evenly_spaced_on_the_circle():
     """Every mapped point lies on the circle, evenly spaced in angle."""
     radius = 2.5
-    path = list(range(8))
+    path = np.arange(8)
 
     x_coordinates, y_coordinates = basis._map_path_to_circle(radius, path)
 
