@@ -18,6 +18,26 @@ from uacpy.output import logging
 
 
 # ==================================================================================================
+def find_boundary_vertices(triangles: np.ndarray) -> np.ndarray:
+    """Find the vertices on the boundary of a triangulation, i.e. on an edge of only one triangle.
+
+    Computed from the connectivity alone, so the result is in the vertex numbering of `triangles`
+    whatever data the mesh carries (no pyvista filter, no reserved VTK arrays).
+
+    Args:
+        triangles: Vertex indices of the triangles, shape `(n_triangles, 3)`.
+
+    Returns:
+        Sorted vertex indices of the boundary, shape `(n,)`; empty for a closed surface.
+    """
+    edges = np.sort(
+        np.concatenate((triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [2, 0]])), axis=1
+    )
+    unique_edges, counts = np.unique(edges, axis=0, return_counts=True)
+    return np.unique(unique_edges[counts == 1])
+
+
+# ==================================================================================================
 def get_feature_boundary(
     mesh: pv.PolyData,
     feature_tag: int,
@@ -34,7 +54,7 @@ def get_feature_boundary(
     discard the mesh boundary and keep only the interior rim.
 
     Args:
-        mesh: Triangle surface mesh with `anatomical_tags` cell data.
+        mesh: Triangle surface mesh with `anatomical_tags` cell data. No point data is needed.
         feature_tag: Value in `anatomical_tags` identifying the region.
         coincides_with_geometry_boundary: Whether to keep the part of the region's boundary lying
             on the mesh's own boundary (`True`) or only the part in the mesh interior (`False`).
@@ -45,24 +65,13 @@ def get_feature_boundary(
         shape `(n,)`.
     """
     logger = logging.resolve_logger(logger)
-    feature_mesh = mesh.extract_values(feature_tag, scalars="anatomical_tags")
-    feature_boundaries = feature_mesh.extract_feature_edges(
-        boundary_edges=True,
-        feature_edges=False,
-        manifold_edges=False,
-        non_manifold_edges=False,
-    )
-    geometry_boundaries = mesh.extract_feature_edges(
-        boundary_edges=True,
-        feature_edges=False,
-        manifold_edges=False,
-        non_manifold_edges=False,
-    )
-    feature_boundary_inds = feature_boundaries.point_data["vtkOriginalPointIds"]
-    geometry_boundary_inds = geometry_boundaries.point_data["vtkOriginalPointIds"]
+    triangles = mesh.faces.reshape(-1, 4)[:, 1:]
+    feature_triangles = triangles[mesh.cell_data["anatomical_tags"] == feature_tag]
+    feature_boundary_inds = find_boundary_vertices(feature_triangles)
+    geometry_boundary_inds = find_boundary_vertices(triangles)
 
     logger.debug(
-        f"  tag {feature_tag}: {feature_mesh.n_cells} cells, {feature_boundary_inds.size} "
+        f"  tag {feature_tag}: {feature_triangles.shape[0]} cells, {feature_boundary_inds.size} "
         f"boundary vertices, {geometry_boundary_inds.size} mesh-boundary vertices"
     )
     if coincides_with_geometry_boundary:

@@ -40,10 +40,6 @@ def _tagged_grid(n: int, tagged_squares: set[tuple[int, int]]) -> pv.PolyData:
             tags += [int((row, column) in tagged_squares)] * 2
     mesh = pv.PolyData.from_regular_faces(points, np.array(faces))
     mesh.cell_data["anatomical_tags"] = np.array(tags)
-    # `get_feature_boundary` reads this array off the *whole* mesh's boundary edges, which pyvista
-    # only fills in if the mesh already carries it (the shipped meshes do); a freshly built mesh has
-    # to supply it itself.
-    mesh.point_data["vtkOriginalPointIds"] = np.arange(mesh.n_points)
     return mesh
 
 
@@ -107,6 +103,31 @@ def test_get_feature_boundary_returns_the_ordered_rim_of_an_interior_region():
     closed_loop = np.append(boundary, boundary[0])
     steps = np.linalg.norm(np.diff(mesh.points[closed_loop], axis=0), axis=1)
     assert_allclose(steps, 1.0)
+
+
+def test_get_feature_boundary_needs_no_point_data_and_keeps_the_part_on_the_mesh_boundary():
+    """The mesh carries no point data at all. A strip of squares along the left edge of the grid is
+    tagged; its boundary on the mesh boundary is the left column of vertices plus the two corners
+    of the strip's far side that lie on the top and bottom edges of the grid, and the interior
+    rim is the rest of the strip's boundary."""
+    mesh = _tagged_grid(GRID_SIZE, {(row, 0) for row in range(GRID_SIZE - 1)})
+    assert list(mesh.point_data.keys()) == []
+
+    on_mesh_boundary = geometry.get_feature_boundary(mesh, 1, coincides_with_geometry_boundary=True)
+    interior_rim = geometry.get_feature_boundary(mesh, 1, coincides_with_geometry_boundary=False)
+
+    left_column = {row * GRID_SIZE for row in range(GRID_SIZE)}
+    far_corners = {1, (GRID_SIZE - 1) * GRID_SIZE + 1}
+    assert set(on_mesh_boundary) == left_column | far_corners
+    assert set(interior_rim) == {row * GRID_SIZE + 1 for row in range(1, GRID_SIZE - 1)}
+
+
+def test_find_boundary_vertices_of_a_closed_surface_is_empty_and_of_a_patch_is_its_rim():
+    """A tetrahedron has no boundary; a single triangle's boundary is its three vertices."""
+    tetrahedron = np.array([[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]])
+
+    assert geometry.find_boundary_vertices(tetrahedron).size == 0
+    assert_allclose(geometry.find_boundary_vertices(tetrahedron[:1]), [0, 1, 2])
 
 
 def test_extract_region_from_boundary_recovers_exactly_the_cells_inside_the_loop():

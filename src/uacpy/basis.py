@@ -113,8 +113,9 @@ def _find_exterior_boundary(
     would mean the tag itself is malformed (split across disconnected regions).
     """
     simplices = np.array(mesh.faces.reshape(-1, 4)[:, 1:4])
-    exterior_boundary_tags = mesh.extract_values(exterior_boundary_tag, scalars="anatomical_tags")
-    exterior_boundary_inds = exterior_boundary_tags.point_data["vtkOriginalPointIds"]
+    exterior_boundary_inds = np.unique(
+        simplices[mesh.cell_data["anatomical_tags"] == exterior_boundary_tag]
+    )
     boundary_loops = igl.boundary_loop_all(simplices)
 
     interior_loops = []
